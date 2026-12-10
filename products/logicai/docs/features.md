@@ -27,7 +27,7 @@ Beyond reading data, Logic AI can do work for you. Depending on what your admin 
 - **Run your org's automations** — launch Flows and Apex actions
 - **Export results** — produce a CSV file or a formatted PDF report
 
-For anything sensitive — sending an email, deleting records, and others your admin chooses — Logic AI pauses and asks you to approve before it happens, showing you exactly what it's about to do. The [Tools reference](/products/logicai/docs/tools) lists every tool in detail.
+For anything sensitive — sending an email, deleting records, and others your admin chooses — Logic AI pauses and asks you to approve before it happens, showing you exactly what it's about to do. While a question or approval is waiting for you, the message box waits too, so nothing gets skipped by accident. The [Tools reference](/products/logicai/docs/tools) lists every tool in detail.
 
 ## Working with files
 
