@@ -10,18 +10,34 @@ Every call to the global API is attributed to a **source** — a named caller yo
 Call `register` once, at setup, and store the returned **registration id**:
 
 ```apex
-Id regId = lai.LogicAI.register('NightlySync', 'claude-sonnet-4-6');
+Id regId = lai.LogicAI.register('NightlySync', 'sonnet');
 // Persist regId (e.g. in Custom Metadata or a Custom Setting) and reuse it.
 ```
 
 - **Idempotent** — calling `register('NightlySync', ...)` again returns the **same** id. It won't create duplicates.
 - **Don't register on every invoke.** Register once, keep the id, and pass it on each `Request.registrationId`.
-- **Model** — must be a catalogued gateway model, or blank to use the org default. An unknown model is rejected at register time so you find out immediately, not at call time.
+- **Model** — `'sonnet'`, `'opus'` or `'haiku'`, or blank to use the org default. An unknown name is rejected at register time so you find out immediately, not at call time.
 - Re-registering with a new model **updates** the source's model; re-registering with a blank model leaves an admin-set model untouched. Registration never changes the source's admin-managed settings.
 
 Behind the scenes a source is a **Logic AI Source** record (`Bot_Source__c`), keyed on your source string. The registration id is that record's Id.
 
 > **Breaking change (v1.63):** `registrationId` is now **required** on every `invoke` / `invokeAsync` call, and there is no fallback for unregistered callers. If you used the API before this release, add a one-time `register(...)` and pass the id it returns.
+
+## Choosing a model
+
+| Pass | You get |
+|---|---|
+| `'sonnet'` | The latest Claude Sonnet. A good balance of quality, speed and cost, and the right choice for most work. |
+| `'opus'` | The latest Claude Opus. For the hardest work. Uses the most credits. |
+| `'haiku'` | The latest Claude Haiku. The fastest, and uses the fewest credits. |
+| Blank | The org default model, which an admin sets. |
+
+- These names need package version 1.71 or later. On an older version, use the older names below, or ask your Salesforce admin to install the latest version first.
+- Upper or lower case doesn't matter.
+- "Latest" means the newest model of that family that Logic AI supports. When we move a family to a newer model, your code keeps working and you don't need to register again.
+- To see which model answered a call, read `Response.model`.
+- If the user running the code isn't allowed that model by an admin's [policy](/products/logicai/docs/admin-policies), the call runs on the first model they're allowed. `Response.model` shows it.
+- The older names `claude-sonnet-4-6`, `claude-opus-4-7` and `claude-haiku-4-5-20251001` keep working. They're fixed labels for the same three choices, so the model that answers can be newer than the name.
 
 ## Choosing a source name
 

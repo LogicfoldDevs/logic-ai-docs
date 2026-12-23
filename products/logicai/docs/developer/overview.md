@@ -9,7 +9,7 @@ Use it to embed AI into your org's automation: summarise a record on update, dra
 
 ```apex
 // One-time setup: register your caller and keep the id.
-Id regId = lai.LogicAI.register('NightlySync', 'claude-sonnet-4-6');
+Id regId = lai.LogicAI.register('NightlySync', 'sonnet');
 
 // Every call: build a request and invoke.
 lai.LogicAISchema.Request req = new lai.LogicAISchema.Request('Summarise this account in two sentences.');
