@@ -32,6 +32,7 @@ Behind the scenes a source is a **Logic AI Source** record (`Bot_Source__c`), ke
 | `'haiku'` | The latest Claude Haiku. The fastest, and uses the fewest credits. |
 | Blank | The org default model, which an admin sets. |
 
+- These names need package version 1.71 or later. On an older version, use the older names below, or ask your Salesforce admin to install the latest version first.
 - Upper or lower case doesn't matter.
 - "Latest" means the newest model of that family that Logic AI supports. When we move a family to a newer model, your code keeps working and you don't need to register again.
 - To see which model answered a call, read `Response.model`.

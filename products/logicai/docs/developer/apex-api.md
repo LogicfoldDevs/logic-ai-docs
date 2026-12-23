@@ -119,7 +119,7 @@ Images use `'type' => 'image'` with a `media_type` like `image/jpeg`.
 | `inputTokens` | `Integer` | Input tokens consumed. |
 | `outputTokens` | `Integer` | Output tokens produced. |
 | `credits` | `Decimal` | Credits consumed by this call (gateway-reported). |
-| `model` | `String` | The Claude model that answered, e.g. `claude-sonnet-5-6`. Null when the call failed. |
+| `model` | `String` | The Claude model that answered, e.g. `claude-sonnet-5-6`. Null when the call failed. Needs package version 1.71 or later. |
 | `error` | `String` | Human-readable message when `success == false`. |
 
 `Response` also exposes **`toJson()`**, which serialises it to pretty-printed JSON (this is what `invokeJson` returns).
