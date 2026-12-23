@@ -52,7 +52,7 @@ try {
 }
 ```
 
-`register(...)` also throws `lai.LogicAI.LogicAIException` — for a blank source name or an unknown model.
+`register(...)` also throws `lai.LogicAI.LogicAIException` — for a blank source name or an unknown model. The message lists the names you can use.
 
 `invoke` / `invokeJson` catch everything internally, so you don't need a try/catch around them for gateway or credit failures — only ordinary Apex exceptions (e.g. hitting a governor limit in your own surrounding code) can escape.
 
@@ -62,6 +62,7 @@ try {
 |---|---|---|
 | "registrationId is required" | You didn't set `Request.registrationId`. | Call `register(...)` once and pass the id it returns. |
 | "does not match a registered source" | The id doesn't resolve to a source (e.g. deleted, or from another environment). | Re-register in this org and store the new id. |
+| "Unknown model" | `register(...)` got a model name Logic AI doesn't know. | Pass `sonnet`, `opus` or `haiku`, or leave it blank. |
 | "is disabled" | The source was disabled on the Credits tab. | Re-enable it, or use a different source. |
 | "requires either prompt or contentBlocks" | The request had neither text nor content. | Set `prompt`, or supply `contentBlocks`. |
 | credit / payment / "402" | Balance too low or a spend cap reached. | Ask an admin to buy credits or raise the [usage limit](/products/logicai/docs/admin-usage-limits). |
